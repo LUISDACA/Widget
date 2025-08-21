@@ -28,7 +28,7 @@ class MenuScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Menu"),
+        title: const Text("Menu Principal"),
         backgroundColor: Colors.teal,
       ),
       body: Center(
@@ -36,6 +36,9 @@ class MenuScreen extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.orange,
+              ),
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const ExampleLayoutScreen()),
@@ -43,6 +46,9 @@ class MenuScreen extends StatelessWidget {
               child: const Text("Example layout"),
             ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue,
+              ),
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const ExampleCounterScreen()),
@@ -50,6 +56,9 @@ class MenuScreen extends StatelessWidget {
               child: const Text("Example counter"),
             ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.purple,
+              ),
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const ExampleListScreen()),
@@ -57,11 +66,14 @@ class MenuScreen extends StatelessWidget {
               child: const Text("List dynamic"),
             ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green,
+              ),
               onPressed: () => Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => const ExampleFormScreen()),
+                MaterialPageRoute(builder: (_) => const ExampleGalleryScreen()),
               ),
-              child: const Text("Formulario"),
+              child: const Text("Galería"),
             ),
           ],
         ),
@@ -86,7 +98,7 @@ class ExampleLayoutScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(width: 80, height: 80, color: Colors.red),
+              Container(width: 80, height: 80, color: Colors.grey),
               const SizedBox(width: 20),
               Container(width: 80, height: 80, color: Colors.blue),
             ],
@@ -204,54 +216,31 @@ class _ExampleListScreenState extends State<ExampleListScreen> {
   }
 }
 
-// ---------------- NUEVA PANTALLA FORMULARIO ----------------
-class ExampleFormScreen extends StatefulWidget {
-  const ExampleFormScreen({super.key});
-
-  @override
-  State<ExampleFormScreen> createState() => _ExampleFormScreenState();
-}
-
-class _ExampleFormScreenState extends State<ExampleFormScreen> {
-  final TextEditingController _controller = TextEditingController();
-  String _textoIngresado = "";
-
-  void _mostrarTexto() {
-    setState(() {
-      _textoIngresado = _controller.text;
-    });
-  }
+// ---------------- NUEVA PANTALLA: GALERÍA ----------------
+class ExampleGalleryScreen extends StatelessWidget {
+  const ExampleGalleryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Formulario"),
+        title: const Text("Galería de imágenes"),
         backgroundColor: Colors.teal,
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            TextField(
-              controller: _controller,
-              decoration: const InputDecoration(
-                labelText: "Escribe algo",
-                border: OutlineInputBorder(),
+      body: GridView.count(
+        crossAxisCount: 2,
+        padding: const EdgeInsets.all(10),
+        children: List.generate(6, (index) {
+          return Card(
+            color: Colors.teal.shade100,
+            child: Center(
+              child: Text(
+                "Imagen ${index + 1}",
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
-            const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: _mostrarTexto,
-              child: const Text("Mostrar texto"),
-            ),
-            const SizedBox(height: 20),
-            Text(
-              _textoIngresado.isEmpty ? "Nada ingresado aún" : "Ingresaste: $_textoIngresado",
-              style: const TextStyle(fontSize: 18),
-            ),
-          ],
-        ),
+          );
+        }),
       ),
     );
   }
